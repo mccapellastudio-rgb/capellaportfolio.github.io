@@ -45,10 +45,6 @@ h1{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
 .filters button{display:flex;justify-content:space-between;gap:10px;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--muted);text-align:left}
 .filters button:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .filters button[aria-pressed="true"]{background:var(--accent);color:#08090d;font-weight:600}
-.folder{display:flex;flex-direction:column;gap:8px}
-.folder button{padding:10px 12px;text-align:left;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:8px}
-.folder button:hover{color:var(--accent);border-color:var(--accent)}
-.folder p{font-size:12px;color:var(--muted)}
 .social{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 .social a{color:var(--muted);text-decoration:none}
 .social a:hover{color:var(--accent)}
@@ -145,10 +141,6 @@ h3{font-size:19px;font-weight:600}
     <button data-f="vfx" aria-pressed="false">VFX <span></span></button>
     <button data-f="entity" aria-pressed="false">Entity <span></span></button>
   </nav>
-  <div class="folder" id="folderBox" hidden>
-    <button id="pickFolder">Open models folder</button>
-    <p id="folderNote">Pick your site folder (or its models folder) to load the VFX and Entity models from disk.</p>
-  </div>
   <nav class="social" aria-label="Social links"><a href="#">YouTube</a><a href="#">X</a><a href="#">Discord</a></nav>
   <p class="copy">© Capella</p>
 </aside>
@@ -307,7 +299,7 @@ function makeViewer(frame){
 let jobs = 0;
 function ask(v, it, extra){
   const run = v.ready.then(async () => {
-    const text = it.handle ? await (await it.handle.getFile()).text() : undefined;
+    const text = undefined;
     return new Promise(res => {
     const id = ++jobs;
     const h = e => { if (e.source === v.f.contentWindow && e.data?.type === "done" && e.data.id === id) { removeEventListener("message", h); res(e.data); } };
@@ -408,59 +400,6 @@ Promise.all(["vfx", "entity"].map(async group => {
   render(document.querySelector('#filters [aria-pressed="true"]').dataset.f);
 });
 
-/* local folder: works when the page is opened from disk (Chrome / Edge) */
-const kv = (mode, fn) => new Promise((res, rej) => {
-  const open = indexedDB.open("capella", 1);
-  open.onupgradeneeded = () => open.result.createObjectStore("kv");
-  open.onerror = () => rej(open.error);
-  open.onsuccess = () => {
-    const tx = open.result.transaction("kv", mode), out = fn(tx.objectStore("kv"));
-    tx.oncomplete = () => res(out.result);
-    tx.onerror = () => rej(tx.error);
-  };
-});
-async function useFolder(root){
-  let base = root, loaded = 0;
-  try { base = await root.getDirectoryHandle("models"); } catch {}
-  for (const group of ["vfx", "entity"]) {
-    let dir;
-    try { dir = await base.getDirectoryHandle(group); } catch { continue; }
-    const found = [];
-    for await (const h of dir.values()) if (h.kind === "file" && /\.bbmodel$/i.test(h.name)) found.push(h);
-    found.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric:true }));
-    for (const h of found) {
-      const file = h.name.replace(/\.bbmodel$/i, "");
-      let it = items.find(i => i.group === group && i.src.endsWith(`/${file}.bbmodel`));
-      if (!it) items.push(it = model(group, group)(file));
-      it.handle = h;
-      it.thumb = null;
-      loaded++;
-    }
-  }
-  $("folderNote").textContent = loaded ? `${loaded} models loaded from "${root.name}".` : `No models/vfx or models/entity folders found in "${root.name}".`;
-  $("pickFolder").textContent = "Change models folder";
-  counts();
-  render(document.querySelector('#filters [aria-pressed="true"]').dataset.f);
-}
-let reconnect = null;
-if (window.showDirectoryPicker) {
-  $("folderBox").hidden = false;
-  kv("readonly", st => st.get("dir")).then(async saved => {
-    if (!saved) return;
-    if ((await saved.queryPermission({ mode:"read" })) === "granted") useFolder(saved);
-    else { reconnect = saved; $("pickFolder").textContent = "Reconnect models folder"; }
-  }).catch(() => {});
-  $("pickFolder").onclick = async () => {
-    try {
-      let h = reconnect;
-      if (h && (await h.requestPermission({ mode:"read" })) !== "granted") h = null;
-      h ||= await showDirectoryPicker({ id:"capella-models", mode:"read" });
-      reconnect = null;
-      kv("readwrite", st => st.put(h, "dir")).catch(() => {});
-      await useFolder(h);
-    } catch (e) { if (e.name !== "AbortError") $("folderNote").textContent = e.message; }
-  };
-}
 
 // auto slideshow; pauses while hovered, focused or previewing
 const showcase = document.querySelector(".showcase");
