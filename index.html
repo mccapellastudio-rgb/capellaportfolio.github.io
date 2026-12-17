@@ -7,234 +7,367 @@
 <style>
 :root{
   --bg:#0c0d12;
-  --glass:rgba(18,19,27,.62);
-  --line:rgba(255,255,255,.09);
+  --panel:rgba(20,22,31,.82);
+  --slot:#191c27;
+  --line:rgba(255,255,255,.1);
   --text:#eceef5;
   --muted:#9ba0b4;
   --accent:#8ef6ff;
-  --radius:16px;
+  --radius:12px;
+  --side:272px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:Aptos,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
+  background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
   -webkit-font-smoothing:antialiased;
 }
-
-/* blurred background image */
 body::before{
   content:"";position:fixed;inset:-40px;z-index:-2;
-  background:url("img/bg.png") center/cover no-repeat;
-  filter:blur(28px);transform:scale(1.05);
+  background:url("img/bg.png") center/cover no-repeat;filter:blur(28px);
 }
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(12,13,18,.72),rgba(12,13,18,.9));
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(12,13,18,.85)}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;image-rendering:pixelated}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* sidebar */
+.side{
+  position:fixed;top:0;bottom:0;left:0;width:var(--side);overflow-y:auto;
+  display:flex;flex-direction:column;gap:32px;padding:32px 24px;
+  background:var(--panel);border-right:1px solid var(--line);
 }
+.logo{height:96px;width:auto;max-width:100%;border-radius:20px;margin-bottom:18px}
+h1{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.tagline{color:var(--muted);font-size:15px;margin-top:8px}
+.filters{display:flex;flex-direction:column;gap:4px}
+.filters button{display:flex;justify-content:space-between;gap:10px;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--muted);text-align:left}
+.filters button:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.filters button[aria-pressed="true"]{background:var(--accent);color:#08090d;font-weight:600}
+.folder{display:flex;flex-direction:column;gap:8px}
+.folder button{padding:10px 12px;text-align:left;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:8px}
+.folder button:hover{color:var(--accent);border-color:var(--accent)}
+.folder p{font-size:12px;color:var(--muted)}
+.social{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.social a{color:var(--muted);text-decoration:none}
+.social a:hover{color:var(--accent)}
+.copy{font-size:13px;color:var(--muted);margin-top:-20px}
 
-/* nav */
-header{
-  position:sticky;top:0;z-index:5;
-  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.nav{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:17px}
-.hero-logo{display:block;height:148px;width:auto;max-width:100%;margin:0 auto 28px;border-radius:32px;image-rendering:pixelated;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-nav ul{display:flex;gap:28px;list-style:none}
-nav a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s}
-nav a:hover,nav a:focus-visible{color:var(--text);outline:none}
+main{margin-left:var(--side);padding:32px;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto}
 
-main{max-width:1080px;margin:0 auto;padding:0 24px}
+/* showcase */
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:12px;margin:0 0 52px}
+.stage{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;overflow:hidden;background:var(--slot);border:1px solid var(--line);border-radius:18px}
+.stage img{width:100%;height:100%;object-fit:contain}
+.rail{position:relative;min-width:0}
+.picks{position:absolute;inset:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:78px;align-content:start;gap:8px;padding-right:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.picks button{position:relative;padding:0;overflow:hidden;background:var(--slot);border:2px solid transparent;border-radius:8px;opacity:.6}
+.picks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.picks button:hover{opacity:1}
+.picks button:focus-visible{outline-offset:-4px}
+.picks button[aria-pressed="true"]{opacity:1;border-color:var(--accent)}
 
-/* hero */
-.hero{text-align:center;padding:128px 0 112px}
-h1{font-size:clamp(48px,8vw,84px);line-height:1.05;font-weight:650;letter-spacing:-.03em;margin-bottom:20px}
-.hero p{color:var(--muted);font-size:19px;max-width:36ch;margin:0 auto 34px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;padding:11px 24px;border-radius:999px;font:inherit;font-size:15px;font-weight:550;text-decoration:none;cursor:pointer;
-  border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.05);transition:border-color .2s,background .2s}
-.btn:hover,.btn:focus-visible{border-color:var(--accent);outline:none}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#08090d}
-.btn.main:hover,.btn.main:focus-visible{background:#b4faff}
+/* catalog */
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;scroll-margin-top:20px}
+h2{font-size:26px;font-weight:650;letter-spacing:-.01em}
+#count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{display:block;width:100%;padding:0;text-align:left;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.card:hover{border-color:var(--accent)}
+.thumb{display:block;aspect-ratio:16/9;background:var(--slot)}
+.thumb img{width:100%;height:100%;object-fit:cover}
 
+/* groups: every grid shares the same column tracks, so all cards are equal width */
+.group+.group{margin-top:44px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+h3{font-size:19px;font-weight:600}
+.ghead span{color:var(--muted);font-size:13px}
+.empty{grid-column:1/-1;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:var(--radius)}
+.thumb.model{display:grid;place-items:center;padding:8px;text-align:center;color:var(--muted);font-size:13px}
+.thumb.model img{image-rendering:auto}
 
-/* gallery */
-section.gallery{padding-bottom:96px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-h2{font-size:28px;font-weight:600;letter-spacing:-.01em}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
-.tabs button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;border-radius:999px;padding:6px 18px;cursor:pointer;transition:.2s}
-.tabs button:hover,.tabs button:focus-visible{color:var(--text);outline:none}
-.tabs button.on{background:rgba(255,255,255,.1);color:var(--text)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
-.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
-
-/* scroll slide-in: odd rows enter from the right, even rows from the left */
+/* scroll slide-in: odd rows from the right, even rows from the left */
 .card.slide{
   opacity:0;
   transition:transform .8s cubic-bezier(.22,.8,.3,1),opacity .8s ease,border-color .2s;
-  transition-delay:calc(var(--col,0) * 110ms),calc(var(--col,0) * 110ms),0s;
-  will-change:transform,opacity;
+  transition-delay:calc(var(--col,0) * 90ms),calc(var(--col,0) * 90ms),0s;
 }
-.card.slide.from-right{transform:translateX(120px)}
-.card.slide.from-left{transform:translateX(-120px)}
+.card.slide.from-right{transform:translateX(100px)}
+.card.slide.from-left{transform:translateX(-100px)}
 .card.slide.in{opacity:1;transform:none}
-.card img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
-
-/* contact + footer */
-footer{border-top:1px solid var(--line);max-width:1080px;margin:0 auto;padding:28px 24px 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-footer nav{display:flex;gap:22px}
-footer a{color:var(--muted);text-decoration:none;transition:color .2s}
-footer a:hover,footer a:focus-visible{color:var(--accent);outline:none}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,7,10,.9);backdrop-filter:blur(8px)}
+.lb{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,7,10,.92)}
 .lb.open{display:flex}
 .lb-box{position:relative;width:min(960px,100%)}
-.lb-box img{display:block;width:100%;max-height:78vh;object-fit:contain;image-rendering:pixelated;border-radius:var(--radius)}
-.lb-meta{display:flex;justify-content:space-between;padding-top:12px;font-size:14px;color:var(--muted)}
-.lb-meta b{color:var(--text);font-weight:600}
-.lb button{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#16171f;color:var(--text);font:inherit;font-size:18px;cursor:pointer;transition:.2s}
-.lb button:hover,.lb button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-.x{top:-16px;right:-16px}.prev{left:-16px;top:45%}.next{right:-16px;top:45%}
+.lb-box img{width:100%;max-height:78vh;object-fit:contain;border-radius:var(--radius)}
+.lb-box iframe{display:block;width:100%;height:min(78vh,640px);border:0;border-radius:var(--radius);background:#0c0d12}
+.lb-box [hidden]{display:none!important}
+.lb-meta{display:flex;justify-content:flex-end;padding-top:12px;font-size:14px;color:var(--muted)}
+.lb-meta b{color:var(--text)}
+.lb button{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#16171f;font-size:18px}
+.lb button:hover{border-color:var(--accent);color:var(--accent)}
+.x{top:-16px;right:-16px}.prev{left:-16px;top:42%}.next{right:-16px;top:42%}
 
-@media (max-width:860px){
-  .hero{padding:88px 0 72px}
-  .grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1100px){
+  .showcase{grid-template-columns:minmax(0,1fr)}
+  .picks{position:static;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84px;grid-auto-rows:62px;overflow-x:auto;padding:0 0 6px}
 }
-@media (max-width:560px){
-  nav ul{gap:18px}
-  .grid{grid-template-columns:1fr}
+@media (max-width:760px){
+  .side{position:static;width:auto;overflow:visible;gap:20px;padding:24px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{height:80px}
+  .filters{flex-direction:row;flex-wrap:wrap}
+  .social{margin-top:0}
+  .copy{margin-top:-8px}
+  main{margin-left:0;padding:20px 16px 40px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .x{top:8px;right:8px}.prev{left:8px}.next{right:8px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.card.slide{transition:transform .8s cubic-bezier(.22,.8,.3,1),opacity .8s ease!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card.slide{opacity:1;transform:none!important;transition:none}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#top">
-      Capella
-    </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <section class="hero">
-    <img class="hero-logo" src="img/capella.png" alt="Capella logo">
+<aside class="side">
+  <div>
+    <img class="logo" src="img/capella.png" alt="Capella logo">
     <h1>Capella</h1>
-    <p>Smithing weapons and items for your games!</p>
-    <div class="actions">
-      <a class="btn main" href="#work">View work</a>
-    </div>
-  </section>
+    <p class="tagline">A preview of my work: game-ready weapons, VFX and entities, crafted with care.</p>
+  </div>
+  <nav class="filters" id="filters" aria-label="Filter work">
+    <button data-f="all" aria-pressed="true">All work <span></span></button>
+    <button data-f="gear" aria-pressed="false">Gear <span></span></button>
+    <button data-f="vfx" aria-pressed="false">VFX <span></span></button>
+    <button data-f="entity" aria-pressed="false">Entity <span></span></button>
+  </nav>
+  <div class="folder" id="folderBox" hidden>
+    <button id="pickFolder">Open models folder</button>
+    <p id="folderNote">Pick your site folder (or its models folder) to load the VFX and Entity models from disk.</p>
+  </div>
+  <nav class="social" aria-label="Social links"><a href="#">YouTube</a><a href="#">X</a><a href="#">Discord</a></nav>
+  <p class="copy">© Capella</p>
+</aside>
 
-  <section class="gallery" id="work">
-    <div class="head">
-      <h2>Work</h2>
-      <div class="tabs" id="tabs">
-        <button class="on" data-f="all">All</button>
-        <button data-f="anim">Animated</button>
-        <button data-f="static">Static</button>
+<main>
+  <div class="wrap">
+    <section class="showcase" aria-label="Featured work">
+      <button class="stage" id="stage"><img id="stageImg" alt=""></button>
+      <div class="rail"><div class="picks" id="picks"></div></div>
+    </section>
+
+    <section id="work">
+      <div class="head" id="head">
+        <h2 id="heading">All work</h2>
+        <span id="count"></span>
       </div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
-
+      <div id="groups"></div>
+    </section>
+  </div>
 </main>
 
-<footer>
-  <span>© Capella</span>
-  <nav aria-label="Social links"><a href="#">YouTube</a><a href="#">X</a><a href="#">Discord</a></nav>
-</footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Item preview">
   <div class="lb-box">
     <button class="x" id="lbX" aria-label="Close">✕</button>
     <button class="prev" id="lbP" aria-label="Previous">‹</button>
     <button class="next" id="lbN" aria-label="Next">›</button>
     <img id="lbImg" alt="">
-    <div class="lb-meta"><b id="lbT"></b><span id="lbC"></span></div>
+    <iframe id="lbFrame" title="3D model viewer" hidden></iframe>
+    <div class="lb-meta"><span id="lbC"></span></div>
   </div>
 </div>
 
 <script>
-// type: "anim" (GIF) or "static" (PNG)
-const weapon = n => ({ src:`img/${n}.png`, title:`Weapon ${n}`, type:"static" });
-const items = [
-  ...[12,15,16,17,18,19,20,21].map(weapon),
-  { src:"img/anim-1.gif", title:"Animated 1", type:"anim" },
-  { src:"img/anim-2.gif", title:"Animated 2", type:"anim" },
-  ...[1,2,3,4,5,6,7,8,9,10,11].map(weapon)
+// Gear = PNG + animated GIF. VFX and Entity = .bbmodel files, rendered live by the embedded viewer
+// (VFX thumbnail = first animation, Entity thumbnail = idle animation).
+const GROUPS = { gear:"Gear", vfx:"VFX", entity:"Entity" };
+const weapon = n => ({ src:`img/${n}.png`, title:`Weapon ${n}`, group:"gear", kind:"static" });
+const model = (group, dir) => file => ({ src:`models/${dir}/${file}.bbmodel`, title:file, group, kind:"model" });
+// Models in these folders are found automatically when the server lists folders.
+// The lists below are only a fallback for hosts that don't (names without .bbmodel).
+const vfxFiles = [       // models/vfx/<name>.bbmodel
+  "slash_vfx_0", "slash_vfx_01", "slash_vfx_1", "slash_vfx_3"
 ];
+const entityFiles = ["super_ken", "basket_bomb_parachute"];  // models/entity/<name>.bbmodel
+const items = [
+  { src:"img/24.gif", title:"Animated 3", group:"gear", kind:"anim" },
+  weapon(23),
+  ...[12,15,16,17,18,19,20,21,22].map(weapon),
+  { src:"img/anim-1.gif", title:"Animated 1", group:"gear", kind:"anim" },
+  { src:"img/anim-2.gif", title:"Animated 2", group:"gear", kind:"anim" },
+  ...[1,2,3,4,5,6,7,8,9,10,11].map(weapon),
+  ...vfxFiles.map(model("vfx", "vfx")),
+  ...entityFiles.map(model("entity", "entity"))
+];
+// slideshow order: featured weapons first, then the rest of the gear
+const art = items.filter(i => i.kind !== "model");
+const first = [...["Animated 3", "Weapon 23"], ...[12,15,16,17,18,19,20,21,22].map(n => `Weapon ${n}`)].map(t => art.find(i => i.title === t));
+const featured = [...first, ...art.filter(i => !first.includes(i))];
 
-const grid = document.getElementById("grid");
-const lb = document.getElementById("lb");
-let filter = "all", view = [], idx = 0;
+const $ = id => document.getElementById(id);
+const lb = $("lb");
+let view = [], list = [], idx = 0, pick = 0, opener = null;
 
-function setFilter(f){
-  filter = f;
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
-  render();
+/* showcase */
+function showPick(n){
+  pick = n;
+  const it = featured[n];
+  $("stageImg").src = it.src;
+  $("stageImg").alt = it.title;
+  const box = $("picks");
+  [...box.children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+  // keep the active thumbnail in view without scrolling the page
+  const r = box.children[n]?.getBoundingClientRect(), o = box.getBoundingClientRect();
+  if (!r) return;
+  if (r.top < o.top) box.scrollTop -= o.top - r.top;
+  else if (r.bottom > o.bottom) box.scrollTop += r.bottom - o.bottom;
+  if (r.left < o.left) box.scrollLeft -= o.left - r.left;
+  else if (r.right > o.right) box.scrollLeft += r.right - o.right;
 }
+featured.forEach((it, n) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label", `Show ${it.title}`);
+  b.innerHTML = `<img src="${it.src}" alt="" loading="lazy">`;
+  b.onclick = () => showPick(n);
+  $("picks").appendChild(b);
+});
+$("stage").onclick = () => openLb(featured, pick);
 
-const io = new IntersectionObserver((entries) => {
+/* catalog */
+const io = new IntersectionObserver(entries => {
   entries.forEach(en => {
-    // slide in when scrolling down into view, reset when it leaves below so it replays
+    // replay when scrolling down into view again
     if (en.isIntersecting) en.target.classList.add("in");
     else if (en.boundingClientRect.top > 0) en.target.classList.remove("in");
   });
-}, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+}, { threshold: 0.15 });
 
-function render(){
-  view = items.filter(i => filter === "all" || i.type === filter);
+function render(f){
+  view = [];
   io.disconnect();
-  grid.innerHTML = "";
-  const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
-  view.forEach((it, n) => {
-    const c = document.createElement("div");
-    const row = Math.floor(n / cols);
-    c.className = "card slide " + (row % 2 === 0 ? "from-right" : "from-left");
-    c.style.setProperty("--col", n % cols);
-    c.tabIndex = 0;
-    c.innerHTML = `<img src="${it.src}" alt="${it.title}" loading="lazy">`;
-    c.onclick = () => openLb(n);
-    c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(n); } };
-    grid.appendChild(c);
-    io.observe(c);
+  $("groups").innerHTML = "";
+  for (const key of f === "all" ? Object.keys(GROUPS) : [f]) {
+    const list = items.filter(i => i.group === key);
+    const sec = document.createElement("section");
+    sec.className = "group";
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    sec.append(grid);
+    $("groups").append(sec);
+    if (!list.length) { grid.innerHTML = `<p class="empty">Nothing here yet.</p>`; continue; }
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length || 1;
+    list.forEach((it, n) => {
+      const isModel = it.kind === "model";
+      const c = document.createElement("button");
+      const fromRight = Math.floor(n / cols) % 2 === 0;
+      c.className = `card slide ${fromRight ? "from-right" : "from-left"} ${it.kind === "anim" ? "anim" : ""}`;
+      c.style.setProperty("--col", n % cols);
+      c.innerHTML = `<span class="thumb ${isModel ? "model" : ""}">${isModel ? "<span>Rendering…</span>" : `<img src="${it.src}" alt="" loading="lazy">`}</span>`;
+      c.setAttribute("aria-label", it.title);
+      const at = view.push(it) - 1;
+      c.onclick = () => openLb(view, at);
+      grid.append(c);
+      io.observe(c);
+      if (isModel) paintThumb(it, c);
+    });
+  }
+  $("count").textContent = `${view.length} ${view.length === 1 ? "piece" : "pieces"}`;
+}
+
+function counts(){
+  document.querySelectorAll("#filters button").forEach(b => {
+    b.querySelector("span").textContent = items.filter(i => b.dataset.f === "all" || i.group === b.dataset.f).length;
+  });
+}
+document.querySelectorAll("#filters button").forEach(b => {
+  const f = b.dataset.f;
+  b.onclick = () => {
+    document.querySelectorAll("#filters button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    $("heading").textContent = b.firstChild.textContent.trim();
+    render(f);
+    $("head").scrollIntoView();
+  };
+});
+
+/* 3D viewer: the Blockbench viewer is embedded. One hidden copy renders the thumbnails, another lives in the lightbox. */
+const viewerHtml = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>bbmodel-viewer<\/title>\n<style>\n*{box-sizing:border-box;margin:0;padding:0}\nhtml,body{height:100%}\nbody{font-family:Aptos,\"Segoe UI Variable\",\"Segoe UI\",system-ui,sans-serif;background:#0c0d12;color:#eceef5;display:flex;flex-direction:column}\n.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:#14161f;font-size:14px}\nbutton,select{font:inherit;color:inherit;background:#1f2230;border:1px solid #353a4c;border-radius:8px;padding:6px 12px;cursor:pointer}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #8ef6ff}\ninput[type=range]{accent-color:#8ef6ff}\n#time{flex:1;min-width:120px}\n#main{flex:1;min-height:0;display:flex}\n#view{flex:1;min-width:0;min-height:0;position:relative}\ncanvas{display:block}\n#hint{position:absolute;inset:0;display:grid;place-items:center;color:#9ba0b4;text-align:center;padding:20px;pointer-events:none}\n#hint[hidden],#debug[hidden]{display:none}\n#debug{position:absolute;right:10px;bottom:10px;padding:8px 12px;font:12px/1.6 Consolas,ui-monospace,monospace;white-space:pre;background:rgba(20,22,31,.9);border:1px solid #353a4c;border-radius:8px;user-select:text}\n#info{padding:8px 14px;font-size:13px;color:#9ba0b4;background:#14161f}\n<\/style>\n<\/head>\n<body>\n<div class=\"bar\">\n  <select id=\"anim\" aria-label=\"Animation\" disabled><option>No animation<\/option><\/select>\n  <button id=\"play\">Pause<\/button>\n  <input type=\"range\" id=\"time\" aria-label=\"Time\" min=\"0\" max=\"1\" step=\"0.001\" value=\"0\">\n  <span id=\"clock\">0.00 s<\/span>\n  <label>Speed <select id=\"speed\"><option value=\"0.25\">0.25\u00d7<\/option><option value=\"0.5\">0.5\u00d7<\/option><option value=\"1\" selected>1\u00d7<\/option><option value=\"2\">2\u00d7<\/option><\/select><\/label>\n  <button id=\"reset\">Reset view<\/button>\n  <label><input type=\"checkbox\" id=\"gridOn\" checked> Grid<\/label>\n<\/div>\n<div id=\"main\">\n<div id=\"view\"><div id=\"hint\">Loading model\u2026<\/div><div id=\"debug\" hidden><\/div><\/div>\n<\/div>\n<div id=\"info\">No model loaded.<\/div>\n\n<script src=\"https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js\"><\/script>\n<script src=\"https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js\"><\/script>\n<script>\n\nconst $ = id => document.getElementById(id);\nconst rad = THREE.MathUtils.degToRad;\n\nconst view = $(\"view\");\nlet renderer, antialiasEnabled = false;\ntry {\n  // Request hardware MSAA first. Some older GPUs/drivers may ignore or reject it.\n  renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:\"default\" });\n  antialiasEnabled = !!renderer.getContext().getContextAttributes()?.antialias;\n} catch (err) {\n  // Keep the viewer usable on hardware that cannot create an MSAA context.\n  renderer = new THREE.WebGLRenderer({ antialias:false, alpha:true, powerPreference:\"default\" });\n}\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));\nview.prepend(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(40, 1, 0.1, 5000);\nconst controls = new THREE.OrbitControls(camera, renderer.domElement);\nscene.add(new THREE.AmbientLight(0xffffff, 0.75));\nconst sun = new THREE.DirectionalLight(0xffffff, 0.35);\nsun.position.set(20, 40, -30);\nscene.add(sun);\nconst grid = new THREE.GridHelper(64, 16, 0x555b70, 0x2a2e3d);\nscene.add(grid);\n\nlet root = null, bones = new Map(), animations = [], current = null, flipOld = false;\nlet viewPreset = null;\nconst VFX_VIEW = { position:[-83.114, 38.397, -44.056], target:[1.928, -2.698, -7.956] };\nconst ENTITY_VIEW = { position:[-74.021, 39.740, -81.180], target:[3.764, 24.667, 6.177] };\n// per-model cameras, keyed by file name without .bbmodel (overrides the section default)\nconst MODEL_VIEWS = {\n  super_ken: { position:[-68.686, 39.098, -64.087], target:[2.893, 29.981, 6.749] }\n};\nconst VFX_THUMB_TIME = 0.15;   // seconds into the first animation\nlet time = 0, playing = true, textures = [], warnings = new Set(), home = null;\n\n/* ---------- anti-aliasing bleed fix ---------- */\n// With MSAA the fragment shader runs once per pixel, at the pixel centre. At a face edge\n// that centre can lie outside the face, so its UV is extrapolated into the neighbouring\n// atlas texels and their colour bleeds in. `centroid` interpolation moves the sample point\n// inside the covered area, so the UV always stays within the face's own rectangle.\nconst centroidMats = [];\nlet centroidFailed = false;\nfunction useCentroidUv(mat){\n  if (!renderer.capabilities.isWebGL2) return;   // `centroid` needs GLSL ES 3.00\n  const need = [\"uv_pars_vertex\", \"uv_pars_fragment\"];\n  if (!need.every(c => THREE.ShaderChunk[c]?.includes(\"varying vec2 vUv;\"))) return;\n  mat.onBeforeCompile = shader => {\n    const swap = (src, chunk) => src.replace(`#include <${chunk}>`,\n      THREE.ShaderChunk[chunk].replace(\"varying vec2 vUv;\", \"centroid varying vec2 vUv;\"));\n    shader.vertexShader = swap(shader.vertexShader, \"uv_pars_vertex\");\n    shader.fragmentShader = swap(shader.fragmentShader, \"uv_pars_fragment\");\n  };\n  mat.customProgramCacheKey = () => \"centroid-uv\";\n  centroidMats.push(mat);\n}\n// If a driver rejects the patched shader, fall back to the plain material.\nrenderer.debug.onShaderError = () => {\n  if (centroidFailed) return;\n  centroidFailed = true;\n  console.warn(\"Centroid UV shader rejected; falling back to the standard shader.\");\n  for (const m of centroidMats) { m.onBeforeCompile = () => {}; m.customProgramCacheKey = () => \"plain\"; m.needsUpdate = true; }\n};\n// Even with centroid sampling, a UV exactly on a face boundary rounds into the next\n// texel under nearest filtering. Pull each face's UVs in by a hair (in texels).\nconst TEXEL_INSET = 0.01;\n\n/* ---------- textures ---------- */\nfunction loadTexture(t, project){\n  if (!t.source?.startsWith(\"data:image/\")) { warnings.add(`Texture \"${t.name}\" is not embedded`); return Promise.resolve(null); }\n  return new Promise(done => {\n    const img = new Image();\n    img.onload = () => {\n      const tex = new THREE.Texture(img);\n      // Blockbench pixel-art textures: nearest sampling, no mipmaps, and clamp\n      // at atlas boundaries prevent neighboring texels from bleeding into UVs.\n      tex.magFilter = THREE.NearestFilter;\n      tex.minFilter = THREE.NearestFilter;\n      tex.generateMipmaps = false;\n      tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;\n      tex.anisotropy = 1;\n      tex.needsUpdate = true;\n      const uw = t.uv_width || project.resolution?.width || img.width;\n      const uh = t.uv_height || project.resolution?.height || img.height;\n      // vertical strip = animated texture\n      const frames = Math.max(1, Math.round((img.height / img.width) / (uh / uw)));\n      tex.repeat.y = 1 / frames;\n      tex.offset.y = 1 - 1 / frames;\n      // Use alpha-tested cutout instead of blended transparency. This keeps\n      // depth writes enabled and avoids dark/transparent fringes at adjoining faces.\n      const mat = new THREE.MeshLambertMaterial({\n        map:tex, alphaTest:0.05, transparent:false, depthWrite:true,\n        side:THREE.DoubleSide\n      });\n      useCentroidUv(mat);\n      done({ tex, uw, uh, frames, img, name:t.name || \"texture\", frameTime:(t.frame_time || 1) / 20, mat });\n    };\n    img.onerror = () => { warnings.add(`Texture \"${t.name}\" could not be read`); done(null); };\n    img.src = t.source;\n  });\n}\nconst blank = new THREE.MeshLambertMaterial({ color:0x9aa0b0, side:THREE.DoubleSide });\nfunction findTexture(ref){\n  if (typeof ref === \"number\") return textures[ref];\n  return textures.find(t => t && t.uuid === ref);\n}\n\n/* ---------- geometry ---------- */\nfunction meshFrom(faces){\n  // faces: [{texture, tris:[[position, uv], ...]}]\n  const group = new THREE.Group();\n  for (const f of faces) {\n    const g = new THREE.BufferGeometry();\n    g.setAttribute(\"position\", new THREE.Float32BufferAttribute(f.tris.flatMap(v => v[0]), 3));\n    g.setAttribute(\"uv\", new THREE.Float32BufferAttribute(f.tris.flatMap(v => v[1]), 2));\n    g.computeVertexNormals();\n    const mesh = new THREE.Mesh(g, findTexture(f.texture)?.mat || blank);\n    mesh.userData.disabled = f.disabled;\n    mesh.userData.face = f.name;\n    mesh.visible = !f.disabled;\n    group.add(mesh);\n  }\n  return group;\n}\nfunction cube(el){\n  const o = el.origin || [0,0,0], i = el.inflate || 0;\n  const stretch = el.stretch || [1,1,1];\n  const centre = el.from.map((v,k) => (v + el.to[k]) / 2);\n  const half = el.from.map((v,k) => ((el.to[k] - v) / 2 + i) * stretch[k]);\n  const [x1,y1,z1] = centre.map((c,k) => c - half[k] - o[k]);\n  const [x2,y2,z2] = centre.map((c,k) => c + half[k] - o[k]);\n  // corners per face: top-left, top-right, bottom-right, bottom-left (seen from outside)\n  const corners = {\n    north:[[x2,y2,z1],[x1,y2,z1],[x1,y1,z1],[x2,y1,z1]],\n    south:[[x1,y2,z2],[x2,y2,z2],[x2,y1,z2],[x1,y1,z2]],\n    east: [[x2,y2,z2],[x2,y2,z1],[x2,y1,z1],[x2,y1,z2]],\n    west: [[x1,y2,z1],[x1,y2,z2],[x1,y1,z2],[x1,y1,z1]],\n    up:   [[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]],\n    down: [[x1,y1,z2],[x2,y1,z2],[x2,y1,z1],[x1,y1,z1]]\n  };\n  const faces = [];\n  // Tiny in-plane expansion closes sub-pixel cracks caused by independent face\n  // rasterization with MSAA. The face plane itself is not moved, avoiding z-fighting.\n  const seamOverlap = 0.01;\n  for (const [name, originalCorners] of Object.entries(corners)) {\n    const faceCentre = [0, 1, 2].map(axis =>\n      originalCorners.reduce((sum, point) => sum + point[axis], 0) / 4\n    );\n    const planeAxes = [0, 1, 2].filter(axis =>\n      originalCorners.some(point => Math.abs(point[axis] - faceCentre[axis]) > 1e-7)\n    );\n    const c = originalCorners.map(point => {\n      const expanded = [...point];\n      for (const axis of planeAxes) {\n        expanded[axis] += Math.sign(point[axis] - faceCentre[axis]) * seamOverlap;\n      }\n      return expanded;\n    });\n    const f = el.faces?.[name];\n    if (!f) continue;\n    // Blockbench can mark a removed face with texture:null (or no texture field).\n    const disabled = f.enabled === false || f.texture == null;\n    const t = findTexture(f.texture);\n    let [u1,v1,u2,v2] = f.uv || [0,0,0,0];\n    const du = Math.sign(u2 - u1) * Math.min(TEXEL_INSET, Math.abs(u2 - u1) / 4);\n    const dv = Math.sign(v2 - v1) * Math.min(TEXEL_INSET, Math.abs(v2 - v1) / 4);\n    u1 += du; u2 -= du; v1 += dv; v2 -= dv;\n    const uv = [[u1,v1],[u2,v1],[u2,v2],[u1,v2]].map(([u,v]) => [u / (t?.uw || 16), 1 - v / (t?.uh || 16)]);\n    const turn = ((f.rotation || 0) / 90) % 4;\n    const p = n => [c[n], uv[(n - turn + 4) % 4]];\n    faces.push({ name, texture:f.texture, disabled, tris:[p(0),p(3),p(1), p(3),p(2),p(1)] });\n  }\n  const group = meshFrom(faces);\n  return group;\n}\nfunction freeMesh(el){\n  const faces = [];\n  for (const f of Object.values(el.faces || {})) {\n    let ids = f.vertices.filter(id => el.vertices[id]);\n    if (ids.length < 3) continue;\n    const disabled = f.enabled === false || f.texture == null;\n    if (ids.length > 3) {\n      // order corners around the face centre\n      const pts = ids.map(id => new THREE.Vector3(...el.vertices[id]));\n      const mid = pts.reduce((a,p) => a.add(p), new THREE.Vector3()).divideScalar(pts.length);\n      const x = pts[0].clone().sub(mid).normalize();\n      const n = x.clone().cross(pts[1].clone().sub(mid)).normalize();\n      const y = n.clone().cross(x);\n      const angle = id => { const d = new THREE.Vector3(...el.vertices[id]).sub(mid); return Math.atan2(d.dot(y), d.dot(x)); };\n      ids = [...ids].sort((a,b) => angle(a) - angle(b));\n    }\n    const t = findTexture(f.texture);\n    const raw = ids.map(id => f.uv?.[id] || [0,0]);\n    const cu = raw.reduce((a, q) => a + q[0], 0) / raw.length, cv = raw.reduce((a, q) => a + q[1], 0) / raw.length;\n    const inset = ([u,v]) => {\n      const dx = cu - u, dy = cv - v, d = Math.hypot(dx, dy);\n      if (!d) return [u, v];\n      const k = Math.min(TEXEL_INSET, d / 4) / d;\n      return [u + dx * k, v + dy * k];\n    };\n    const uvOf = new Map(ids.map((id, n) => [id, inset(raw[n])]));\n    const p = id => { const uv = uvOf.get(id); return [el.vertices[id], [uv[0] / (t?.uw || 16), 1 - uv[1] / (t?.uh || 16)]]; };\n    const tris = [];\n    for (let k = 1; k < ids.length - 1; k++) tris.push(p(ids[0]), p(ids[k]), p(ids[k+1]));\n    faces.push({ texture:f.texture, disabled, tris });\n  }\n  return meshFrom(faces);\n}\n\n/* ---------- model ---------- */\nfunction place(obj, origin, parentOrigin, rotation){\n  obj.position.set(origin[0]-parentOrigin[0], origin[1]-parentOrigin[1], origin[2]-parentOrigin[2]);\n  obj.rotation.order = \"ZYX\";\n  obj.rotation.set(...(rotation || [0,0,0]).map(rad));\n}\nfunction build(project){\n  const version = parseFloat(project.meta.format_version);\n  flipOld = version < 5;\n  const elements = new Map((project.elements || []).map(e => [e.uuid, e]));\n  const groups = new Map((project.groups || []).map(g => [g.uuid, g]));\n  const used = new Set();\n  const top = new THREE.Group();\n  bones = new Map();\n\n  function addElement(el, parent, parentOrigin){\n    used.add(el.uuid);\n    const type = el.type || \"cube\";\n    if (el.visibility === false) return;\n    if (type !== \"cube\" && type !== \"mesh\") { warnings.add(`Skipped ${type} elements`); return; }\n    const obj = type === \"cube\" ? cube(el) : freeMesh(el);\n    place(obj, el.origin || [0,0,0], parentOrigin, el.rotation);\n    parent.add(obj);\n  }\n  function walk(nodes, parent, parentOrigin){\n    for (const node of nodes) {\n      if (typeof node === \"string\") { const el = elements.get(node); if (el) addElement(el, parent, parentOrigin); continue; }\n      const g = { ...groups.get(node.uuid), ...node };\n      const rotation = [...(g.rotation || [0,0,0])];\n      if (version < 3.2) rotation[2] *= -1;\n      const origin = g.origin || [0,0,0];\n      const bone = new THREE.Group();\n      place(bone, origin, parentOrigin, rotation);\n      bone.visible = g.visibility !== false;\n      bone.userData = { position:bone.position.clone(), rotation:bone.rotation.clone(), name:g.name };\n      bones.set(g.uuid, bone);\n      parent.add(bone);\n      walk(g.children || [], bone, origin);\n    }\n  }\n  walk(project.outliner || [], top, [0,0,0]);\n  elements.forEach(el => { if (!used.has(el.uuid)) addElement(el, top, [0,0,0]); });\n  return top;\n}\n\n/* ---------- Molang (small safe subset, no eval) ---------- */\nconst fns = { sin:a => Math.sin(rad(a)), cos:a => Math.cos(rad(a)), abs:Math.abs, sqrt:Math.sqrt, floor:Math.floor,\n  ceil:Math.ceil, round:Math.round, min:Math.min, max:Math.max, pow:Math.pow, mod:(a,b) => a % b,\n  clamp:(v,a,b) => Math.min(b, Math.max(a, v)), lerp:(a,b,t) => a + (b-a)*t };\nfunction molang(src){\n  if (typeof src === \"number\") return src;\n  const text = String(src ?? \"\").trim().toLowerCase().replace(/;$/, \"\");\n  if (!text) return 0;\n  if (!isNaN(+text)) return +text;\n  const tokens = text.match(/\\d*\\.?\\d+|[a-z_][\\w.]*|[-+*/(),]|\\S/g);\n  let i = 0;\n  const fail = () => { throw new Error(); };\n  const sum = () => { let v = product(); while (tokens[i] === \"+\" || tokens[i] === \"-\") v = tokens[i++] === \"+\" ? v + product() : v - product(); return v; };\n  const product = () => { let v = unary(); while (tokens[i] === \"*\" || tokens[i] === \"/\") v = tokens[i++] === \"*\" ? v * unary() : v / unary(); return v; };\n  const unary = () => tokens[i] === \"-\" ? (i++, -unary()) : tokens[i] === \"+\" ? (i++, unary()) : atom();\n  const atom = () => {\n    const t = tokens[i++] ?? fail();\n    if (t === \"(\") { const v = sum(); if (tokens[i++] !== \")\") fail(); return v; }\n    if (/^[\\d.]/.test(t)) return +t;\n    if (/^(query|q)\\.(anim_time|life_time)$/.test(t)) return time;\n    if (t === \"math.pi\") return Math.PI;\n    const name = t.replace(/^math\\./, \"\");\n    if (!t.startsWith(\"math.\") || !Object.hasOwn(fns, name) || tokens[i++] !== \"(\") fail();\n    const args = [sum()];\n    while (tokens[i] === \",\") { i++; args.push(sum()); }\n    if (tokens[i++] !== \")\") fail();\n    return fns[name](...args);\n  };\n  try { const v = sum(); if (i < tokens.length) fail(); return Number.isFinite(v) ? v : 0; }\n  catch { warnings.add(`Unsupported expression: ${text}`); showInfo(); return null; }\n}\n\n/* ---------- keyframes ---------- */\nconst AXES = [\"x\",\"y\",\"z\"];\nfunction sign(channel, axis){\n  if (!flipOld || channel === \"scale\") return 1;\n  if (axis === 0) return -1;\n  return channel === \"rotation\" && axis === 1 ? -1 : 1;\n}\nfunction val(kf, axis, post){\n  const points = kf.data_points;\n  const v = molang(points[post && points.length > 1 ? 1 : 0][AXES[axis]]);\n  return v === null ? (kf.channel === \"scale\" ? 1 : 0) : v * sign(kf.channel, axis);\n}\nfunction sample(keys, t, loop){\n  let i = -1;\n  while (i + 1 < keys.length && keys[i+1].time <= t) i++;\n  const a = keys[i], b = keys[i+1];\n  if (!a) return [0,1,2].map(k => val(b, k, false));\n  if (!b || a.interpolation === \"step\" || t === a.time) return [0,1,2].map(k => val(a, k, true));\n  const alpha = (t - a.time) / (b.time - a.time);\n  return [0,1,2].map(k => {\n    const va = val(a, k, true), vb = val(b, k, false);\n    if (a.interpolation === \"catmullrom\" || b.interpolation === \"catmullrom\") {\n      let before = keys[i-1], after = keys[i+2];\n      if (loop && keys.length >= 3) { before ||= keys.at(-2); after ||= keys[1]; }\n      const pts = [];\n      if (before && a.data_points.length === 1) pts.push(new THREE.Vector2(before.time, val(before, k, true)));\n      pts.push(new THREE.Vector2(a.time, va), new THREE.Vector2(b.time, vb));\n      const offset = pts.length - 2;\n      if (after && b.data_points.length === 1) pts.push(new THREE.Vector2(after.time, val(after, k, false)));\n      return new THREE.SplineCurve(pts).getPoint((alpha + offset) / (pts.length - 1)).y;\n    }\n    if (a.interpolation === \"bezier\" || b.interpolation === \"bezier\") {\n      const handle = (kf, key) => kf.interpolation === \"bezier\" ? (kf[key]?.[k] || 0) : 0;\n      const gap = b.time - a.time, s = sign(a.channel, k);\n      const ta = THREE.MathUtils.clamp(handle(a, \"bezier_right_time\"), 0, gap);\n      const tb = THREE.MathUtils.clamp(handle(b, \"bezier_left_time\"), -gap, 0);\n      const curve = new THREE.CubicBezierCurve(\n        new THREE.Vector2(a.time, va),\n        new THREE.Vector2(a.time + ta, va + s * handle(a, \"bezier_right_value\")),\n        new THREE.Vector2(b.time + tb, vb + s * handle(b, \"bezier_left_value\")),\n        new THREE.Vector2(b.time, vb));\n      let lo = 0, hi = 1;\n      for (let n = 0; n < 24; n++) { const m = (lo+hi)/2; if (curve.getPoint(m).x < t) lo = m; else hi = m; }\n      return curve.getPoint(lo).y;\n    }\n    return va + (vb - va) * alpha;\n  });\n}\nfunction pose(){\n  bones.forEach(b => { b.position.copy(b.userData.position); b.rotation.copy(b.userData.rotation); b.scale.set(1,1,1); });\n  if (!current) return;\n  for (const [bone, channels] of current.tracks) {\n    for (const [channel, keys] of Object.entries(channels)) {\n      if (!keys.length) continue;\n      const v = sample(keys, time, current.loop === \"loop\");\n      if (channel === \"rotation\") { bone.rotation.x += rad(v[0]); bone.rotation.y += rad(v[1]); bone.rotation.z += rad(v[2]); }\n      else if (channel === \"position\") bone.position.add(new THREE.Vector3(...v));\n      else bone.scale.set(v[0] || 1e-5, v[1] || 1e-5, v[2] || 1e-5);\n    }\n  }\n}\nfunction selectAnimation(n){\n  const a = animations[n];\n  time = 0;\n  if (!a) { current = null; return; }\n  const tracks = [];\n  for (const [uuid, animator] of Object.entries(a.animators || {})) {\n    const bone = bones.get(uuid) || [...bones.values()].find(b => b.userData.name === animator.name);\n    if (!bone) { if (animator.keyframes?.length) warnings.add(`No bone for \"${animator.name}\"`); continue; }\n    const channels = { rotation:[], position:[], scale:[] };\n    for (const kf of animator.keyframes || []) channels[kf.channel]?.push(kf);\n    Object.values(channels).forEach(list => list.sort((p,q) => p.time - q.time));\n    tracks.push([bone, channels]);\n  }\n  const lastKey = Math.max(0, ...tracks.flatMap(([,c]) => Object.values(c).flat().map(k => k.time)));\n  current = { tracks, loop:a.loop, length:a.length || lastKey || 1 };\n  $(\"time\").max = current.length;\n}\n\n/* ---------- loading ---------- */\nlet summary = \"\";\nfunction showInfo(){\n  $(\"info\").textContent = [summary, ...warnings].filter(Boolean).join(\" \u00b7 \");\n}\nfunction frameModel(){\n  const box = new THREE.Box3().setFromObject(root);\n  if (box.isEmpty()) return;\n  const size = box.getSize(new THREE.Vector3()).length(), mid = box.getCenter(new THREE.Vector3());\n  // default view (change these two lines; copy the values from the debug panel)\n  // the gallery sets a preset per section (VFX / Entity); standalone use falls back to this default\n  const target = new THREE.Vector3(...(viewPreset?.target || [3.594, 20.688, 4.755]));\n  const position = new THREE.Vector3(...(viewPreset?.position || [-97.898, 62.757, -100.885]));\n  const height = Math.max(box.max.y - box.min.y, size * 0.74);\n  home = { height, center:mid.clone(), mid:target, pos:position };\n  grid.position.y = Math.min(0, box.min.y);\n  resetView();\n}\nfunction resetView(){\n  if (!home) return;\n  camera.position.copy(home.pos);\n  controls.target.copy(home.mid);\n  controls.update();\n}\nasync function load(file){\n  try {\n    const project = JSON.parse(await file.text());\n    if (!project.meta || !(project.elements || project.outliner)) throw new Error(\"This is not a Blockbench project file.\");\n    warnings = new Set();\n    const loaded = await Promise.all((project.textures || []).map(async t => {\n      const r = await loadTexture(t, project);\n      return r && Object.assign(r, { uuid:t.uuid });\n    }));\n    const previous = textures;\n    textures = loaded;\n    if (root) { scene.remove(root); root.traverse(o => o.geometry?.dispose()); }\n    previous.forEach(t => { t?.tex.dispose(); t?.mat.dispose(); });\n    root = build(project);\n    scene.add(root);\n    animations = project.animations || [];\n    const list = $(\"anim\");\n    list.replaceChildren(...(animations.length ? animations.map((a,n) => new Option(a.name, n)) : [new Option(\"No animation\")]));\n    list.disabled = !animations.length;\n    selectAnimation(0);\n    frameModel();\n    pose();\n    $(\"hint\").hidden = true;\n    const aaStatus = antialiasEnabled ? \"MSAA on\" : \"MSAA unavailable (hardware fallback)\";\n    summary = `${file.name}: ${(project.elements || []).length} elements, ${bones.size} bones, ${textures.filter(Boolean).length} textures, ${animations.length} animations (format ${project.meta.format_version}) \u00b7 ${aaStatus}`;\n    showInfo();\n    return true;\n  } catch (e) {\n    $(\"info\").textContent = `Could not open ${file.name}. ${e.message}`;\n    return false;\n  }\n}\n\n/* ---------- controls ---------- */\n$(\"anim\").onchange = e => selectAnimation(+e.target.value);\n$(\"play\").onclick = () => {\n  playing = !playing;\n  if (playing && current && current.loop !== \"loop\" && time >= current.length) time = 0;\n  $(\"play\").textContent = playing ? \"Pause\" : \"Play\";\n};\n$(\"time\").oninput = e => { time = +e.target.value; playing = false; $(\"play\").textContent = \"Play\"; };\n$(\"reset\").onclick = resetView;\n$(\"gridOn\").onchange = e => grid.visible = e.target.checked;\nnew ResizeObserver(() => {\n  renderer.setSize(view.clientWidth, view.clientHeight);\n  camera.aspect = view.clientWidth / view.clientHeight;\n  camera.updateProjectionMatrix();\n}).observe(view);\n\n// live camera values; zoom, direction and target use the same units as frameModel()\nfunction showDebug(){\n  if (!home) return;\n  const offset = camera.position.clone().sub(controls.target);\n  const list = v => v.toArray().map(n => n.toFixed(3)).join(\", \");\n  const text = [\n    `camera     ${list(camera.position)}`,\n    `target     ${list(controls.target)}`,\n    `distance   ${offset.length().toFixed(2)}`,\n    `zoom       ${(offset.length() / home.height).toFixed(3)}`,\n    `direction  ${list(offset.clone().normalize())}`,\n    `shift      ${list(controls.target.clone().sub(home.center).divideScalar(home.height))}`\n  ].join(\"\\n\");\n  if ($(\"debug\").textContent !== text) $(\"debug\").textContent = text;\n  $(\"debug\").hidden = false;\n}\n\nconst clock = new THREE.Clock();\nlet elapsed = 0;\nrenderer.setAnimationLoop(() => {\n  const dt = Math.min(clock.getDelta(), 0.1);\n  elapsed += dt;\n  if (current && playing) {\n    time += dt * +$(\"speed\").value;\n    if (time > current.length) {\n      if (current.loop === \"loop\") time %= current.length;\n      else if (current.loop === \"hold\") time = current.length;\n      else { time = current.length; playing = false; $(\"play\").textContent = \"Play\"; }\n    }\n  }\n  pose();\n  textures.forEach(t => { if (t?.frames > 1) t.tex.offset.y = 1 - (Math.floor(elapsed / t.frameTime) % t.frames + 1) / t.frames; });\n  $(\"time\").value = time;\n  $(\"clock\").textContent = `${time.toFixed(2)} s`;\n  controls.update();\n  showDebug();\n  renderer.render(scene, camera);\n});\n\n/* ---------- gallery bridge (only active when embedded in the portfolio) ---------- */\nif (parent !== window) {\n  const reply = m => parent.postMessage(m, \"*\");\n  addEventListener(\"message\", async e => {\n    const m = e.data;\n    if (e.source !== parent || m?.cmd !== \"model\") return;\n    try {\n      viewPreset = MODEL_VIEWS[(m.name || \"\").replace(/\\.bbmodel$/i, \"\")] || (m.pick === \"idle\" ? ENTITY_VIEW : VFX_VIEW);\n      let text = m.text;\n      if (text == null) {\n        const res = await fetch(m.url);\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        text = await res.text();\n      }\n      if (!(await load(new File([text], m.name || \"model.bbmodel\")))) throw new Error(\"not a readable .bbmodel\");\n      // VFX shows its first animation, Entity its idle animation\n      const n = m.pick === \"idle\" ? Math.max(0, animations.findIndex(a => /idle/i.test(a.name))) : 0;\n      if (animations.length) { $(\"anim\").value = n; selectAnimation(n); }\n      let dataUrl = null;\n      if (m.thumb) {\n        playing = false;\n        grid.visible = false;\n        document.head.append(Object.assign(document.createElement(\"style\"),\n          { textContent:\"body .bar,body #info,body #hint,body #debug{display:none!important}\" }));\n        renderer.setPixelRatio(1);\n        renderer.setSize(view.clientWidth, view.clientHeight);\n        camera.aspect = view.clientWidth / view.clientHeight;\n        camera.updateProjectionMatrix();\n        frameModel();\n        time = !current ? 0 : m.pick === \"idle\" ? current.length * 0.25 : Math.min(VFX_THUMB_TIME, current.length);\n        pose();\n        renderer.render(scene, camera);\n        dataUrl = renderer.domElement.toDataURL(\"image/png\");\n      }\n      reply({ type:\"done\", id:m.id, ok:true, dataUrl, anim:animations[n]?.name || null });\n    } catch (err) {\n      $(\"info\").textContent = `Could not load the model: ${err.message}`;\n      reply({ type:\"done\", id:m.id, ok:false, error:String(err.message || err) });\n    }\n  });\n  reply({ type:\"ready\" });\n}\n<\/script>\n<\/body>\n<\/html>\n";
+function makeViewer(frame){
+  const v = { f:frame };
+  v.ready = new Promise(res => {
+    const h = e => { if (e.source === frame.contentWindow && e.data?.type === "ready") { removeEventListener("message", h); res(); } };
+    addEventListener("message", h);
+  });
+  frame.srcdoc = viewerHtml;
+  return v;
+}
+let jobs = 0;
+function ask(v, it, extra){
+  const run = v.ready.then(async () => {
+    const text = it.handle ? await (await it.handle.getFile()).text() : undefined;
+    return new Promise(res => {
+    const id = ++jobs;
+    const h = e => { if (e.source === v.f.contentWindow && e.data?.type === "done" && e.data.id === id) { removeEventListener("message", h); res(e.data); } };
+    addEventListener("message", h);
+    v.f.contentWindow.postMessage({ cmd:"model", id, text, url:text === undefined ? new URL(it.src, location.href).href : null,
+      name:it.src.split("/").pop(), pick:it.group === "entity" ? "idle" : "first", ...extra }, "*");
+  }); }).catch(err => ({ ok:false, error:String(err.message || err) }));
+  return Promise.race([run, new Promise(res => setTimeout(() => res({ ok:false, error:"The viewer did not respond" }), 20000))]);
+}
+let thumbV = null, chain = Promise.resolve(), lbV = null;
+function thumbFor(it){
+  // rendered one at a time, and only once per model
+  return it.thumb ||= (chain = chain.then(() => {
+    if (!thumbV) {
+      const f = document.createElement("iframe");
+      f.title = "Thumbnail renderer";
+      f.tabIndex = -1;
+      f.setAttribute("aria-hidden", "true");
+      f.style.cssText = "position:fixed;left:-10000px;top:0;width:640px;height:360px;border:0;pointer-events:none";
+      document.body.append(f);
+      thumbV = makeViewer(f);
+    }
+    return ask(thumbV, it, { thumb:true });
+  }));
+}
+function paintThumb(it, card){
+  thumbFor(it).then(r => {
+    const box = card.querySelector(".thumb");
+    if (!r.ok) { box.firstChild.textContent = "Preview unavailable"; box.title = r.error || ""; return; }
+    box.innerHTML = `<img src="${r.dataUrl}" alt="">`;
   });
 }
 
-document.getElementById("tabs").onclick = e => {
-  const b = e.target.closest("button");
-  if (b) setFilter(b.dataset.f);
-};
-
+/* lightbox */
 function show(){
-  const it = view[idx];
-  const img = document.getElementById("lbImg");
-  img.src = it.src;
-  img.alt = it.title;
-  document.getElementById("lbT").textContent = it.title;
-  document.getElementById("lbC").textContent = `${idx + 1} / ${view.length}`;
+  const it = list[idx], isModel = it.kind === "model";
+  $("lbImg").hidden = isModel;
+  $("lbFrame").hidden = !isModel;
+  if (isModel) {
+    lbV ||= makeViewer($("lbFrame"));
+    ask(lbV, it);
+  } else {
+    $("lbImg").src = it.src;
+    $("lbImg").alt = it.title;
+  }
+  $("lbC").textContent = `${idx + 1} / ${list.length}`;
 }
-function openLb(n){ idx = n; show(); lb.classList.add("open"); }
-function closeLb(){ lb.classList.remove("open"); }
-function step(d){ idx = (idx + d + view.length) % view.length; show(); }
+function openLb(source, n){
+  opener = document.activeElement;
+  list = source; idx = n;
+  lb.classList.add("open");
+  show();
+  $("lbX").focus();
+}
+function closeLb(){ lb.classList.remove("open"); opener?.focus({ preventScroll:true }); }
+function step(d){ idx = (idx + d + list.length) % list.length; show(); }
 
-document.getElementById("lbX").onclick = closeLb;
-document.getElementById("lbP").onclick = () => step(-1);
-document.getElementById("lbN").onclick = () => step(1);
+$("lbX").onclick = closeLb;
+$("lbP").onclick = () => step(-1);
+$("lbN").onclick = () => step(1);
 lb.onclick = e => { if (e.target === lb) closeLb(); };
 document.addEventListener("keydown", e => {
   if (!lb.classList.contains("open")) return;
@@ -243,7 +376,100 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") step(1);
 });
 
-render();
+showPick(0);
+counts();
+render("all");
+
+// Auto-discover models: read the folder listing a server such as `python -m http.server`,
+// VS Code Live Server or nginx autoindex returns, and keep the .bbmodel links.
+async function discover(dir){
+  try {
+    const r = await fetch(`models/${dir}/`);
+    if (!r.ok) return [];
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    return [...doc.querySelectorAll("a[href]")]
+      .map(a => decodeURIComponent(a.getAttribute("href").split(/[?#]/)[0]).split("/").pop())
+      .filter(n => /\.bbmodel$/i.test(n))
+      .map(n => n.replace(/\.bbmodel$/i, ""))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric:true }));
+  } catch { return []; }
+}
+Promise.all(["vfx", "entity"].map(async group => {
+  let added = 0;
+  for (const file of await discover(group)) {
+    if (items.some(i => i.group === group && i.src.endsWith(`/${file}.bbmodel`))) continue;
+    items.push(model(group, group)(file));
+    added++;
+  }
+  return added;
+})).then(n => {
+  if (!n.some(Boolean)) return;
+  counts();
+  render(document.querySelector('#filters [aria-pressed="true"]').dataset.f);
+});
+
+/* local folder: works when the page is opened from disk (Chrome / Edge) */
+const kv = (mode, fn) => new Promise((res, rej) => {
+  const open = indexedDB.open("capella", 1);
+  open.onupgradeneeded = () => open.result.createObjectStore("kv");
+  open.onerror = () => rej(open.error);
+  open.onsuccess = () => {
+    const tx = open.result.transaction("kv", mode), out = fn(tx.objectStore("kv"));
+    tx.oncomplete = () => res(out.result);
+    tx.onerror = () => rej(tx.error);
+  };
+});
+async function useFolder(root){
+  let base = root, loaded = 0;
+  try { base = await root.getDirectoryHandle("models"); } catch {}
+  for (const group of ["vfx", "entity"]) {
+    let dir;
+    try { dir = await base.getDirectoryHandle(group); } catch { continue; }
+    const found = [];
+    for await (const h of dir.values()) if (h.kind === "file" && /\.bbmodel$/i.test(h.name)) found.push(h);
+    found.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric:true }));
+    for (const h of found) {
+      const file = h.name.replace(/\.bbmodel$/i, "");
+      let it = items.find(i => i.group === group && i.src.endsWith(`/${file}.bbmodel`));
+      if (!it) items.push(it = model(group, group)(file));
+      it.handle = h;
+      it.thumb = null;
+      loaded++;
+    }
+  }
+  $("folderNote").textContent = loaded ? `${loaded} models loaded from "${root.name}".` : `No models/vfx or models/entity folders found in "${root.name}".`;
+  $("pickFolder").textContent = "Change models folder";
+  counts();
+  render(document.querySelector('#filters [aria-pressed="true"]').dataset.f);
+}
+let reconnect = null;
+if (window.showDirectoryPicker) {
+  $("folderBox").hidden = false;
+  kv("readonly", st => st.get("dir")).then(async saved => {
+    if (!saved) return;
+    if ((await saved.queryPermission({ mode:"read" })) === "granted") useFolder(saved);
+    else { reconnect = saved; $("pickFolder").textContent = "Reconnect models folder"; }
+  }).catch(() => {});
+  $("pickFolder").onclick = async () => {
+    try {
+      let h = reconnect;
+      if (h && (await h.requestPermission({ mode:"read" })) !== "granted") h = null;
+      h ||= await showDirectoryPicker({ id:"capella-models", mode:"read" });
+      reconnect = null;
+      kv("readwrite", st => st.put(h, "dir")).catch(() => {});
+      await useFolder(h);
+    } catch (e) { if (e.name !== "AbortError") $("folderNote").textContent = e.message; }
+  };
+}
+
+// auto slideshow; pauses while hovered, focused or previewing
+const showcase = document.querySelector(".showcase");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    if (showcase.matches(":hover, :focus-within") || lb.classList.contains("open") || document.hidden) return;
+    showPick((pick + 1) % featured.length);
+  }, 4000);
+}
 </script>
 </body>
 </html>
