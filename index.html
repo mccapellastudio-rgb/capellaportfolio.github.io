@@ -30,6 +30,7 @@ body::before{
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(12,13,18,.85)}
 button{font:inherit;color:inherit;cursor:pointer}
 img{display:block;image-rendering:pixelated}
+img[src$=".gif"]{image-rendering:auto}   /* GIFs are scaled smoothly instead of pixelated */
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* sidebar */
